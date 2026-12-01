@@ -1,0 +1,312 @@
+/* =========================================================================
+   Living Sapporo - 공통 스타일시트
+   -------------------------------------------------------------------------
+   [구성]
+    1. 계절 테마 변수   : body 에 season-spring / season-summer / season-autumn / season-winter
+                          클래스를 붙이면 색상이 바뀐다. (MonthEvent.season 값과 동일)
+    2. 기본 레이아웃    : 카드, 배너, 버튼 등
+    3. 상태 바 / 게이지 : 날짜, 돈, 일본어·체력·멘탈 게이지
+    4. 이벤트 영역      : 뉴스 박스, 결과 박스, 상황/질문/선택지
+    5. 폼 (캐릭터 생성)
+    6. 엔딩
+    7. 계절 효과        : 겨울 눈 / 봄 벚꽃잎 애니메이션
+   ========================================================================= */
+
+
+/* ===== 1. 계절 테마 변수 =====
+   색을 바꾸고 싶으면 아래 변수 값만 수정하면 된다.
+   --bg      : 페이지 배경 (그라데이션)
+   --main    : 강조 색 (제목, 버튼 테두리, 게이지)
+   --sub     : 연한 보조 색 (상태 바, 버튼 hover 배경)
+   --text    : 본문 글자색
+*/
+:root {
+    --bg: linear-gradient(180deg, #e9f1fb 0%, #f7f9fc 100%);
+    --main: #3b6ea5;
+    --sub: #e3edf9;
+    --text: #2b2f36;
+    --card: rgba(255, 255, 255, 0.92);
+    --radius: 16px;
+    --shadow: 0 10px 30px rgba(30, 50, 80, 0.12);
+}
+
+/* 봄: 벚꽃 핑크 */
+body.season-spring {
+    --bg: linear-gradient(180deg, #fde7ef 0%, #fff6f9 100%);
+    --main: #d9668f;
+    --sub: #fce4ec;
+}
+
+/* 여름: 하늘색 + 라벤더 */
+body.season-summer {
+    --bg: linear-gradient(180deg, #dff1ff 0%, #f1ecff 100%);
+    --main: #6a5acd;
+    --sub: #e8e4ff;
+}
+
+/* 가을: 단풍 주황 */
+body.season-autumn {
+    --bg: linear-gradient(180deg, #fde9d6 0%, #fff7ee 100%);
+    --main: #c8572a;
+    --sub: #fde3cf;
+}
+
+/* 겨울: 눈 + 남색 */
+body.season-winter {
+    --bg: linear-gradient(180deg, #1f3557 0%, #4a6a95 60%, #dfe9f5 100%);
+    --main: #2f5d93;
+    --sub: #e4eef9;
+}
+
+
+/* ===== 2. 기본 레이아웃 ===== */
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    background-attachment: fixed;
+    color: var(--text);
+    font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    line-height: 1.6;
+}
+
+.container {
+    position: relative;
+    z-index: 1;                 /* 계절 효과(눈/꽃잎) 위에 표시 */
+    max-width: 760px;
+    margin: 32px auto;
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.content { padding: 24px 28px 28px; }
+
+/* 상단 배너 이미지 (images/계절.jpg) */
+.banner {
+    position: relative;
+    height: 220px;
+    background-size: cover;
+    background-position: center;
+}
+.banner .banner-label {
+    position: absolute;
+    left: 20px;
+    bottom: 16px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.45);
+    color: #fff;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+h1, h2 { color: var(--main); margin: 0 0 8px; }
+h2 { font-size: 22px; }
+
+a { color: var(--main); }
+
+/* 공통 버튼 */
+.btn {
+    display: inline-block;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 999px;
+    background: var(--main);
+    color: #fff;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.15s, opacity 0.15s;
+}
+.btn:hover { transform: translateY(-2px); opacity: 0.9; }
+
+.footer {
+    margin-top: 24px;
+    text-align: right;
+    font-size: 13px;
+}
+
+
+/* ===== 3. 상태 바 / 게이지 ===== */
+.status {
+    background: var(--sub);
+    border-radius: 12px;
+    padding: 14px 16px;
+}
+.status .date-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 10px;
+}
+.status .date { font-size: 19px; font-weight: bold; color: var(--main); }
+.status .turn { font-size: 13px; opacity: 0.75; }
+
+.status .info-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+/* 게이지: <div class="gauge"><span style="width: 70%"></span></div> */
+.gauges { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.gauge-item { font-size: 13px; }
+.gauge {
+    height: 8px;
+    margin-top: 3px;
+    background: rgba(0, 0, 0, 0.08);
+    border-radius: 999px;
+    overflow: hidden;
+}
+.gauge span {
+    display: block;
+    height: 100%;
+    background: var(--main);
+    border-radius: 999px;
+    transition: width 0.4s;
+}
+.gauge.danger span { background: #e05353; }   /* 30 이하일 때 빨간색 */
+
+
+/* ===== 4. 이벤트 영역 ===== */
+
+/* 직전 선택 결과 */
+.result {
+    margin-top: 16px;
+    padding: 12px 14px;
+    background: #fffaf0;
+    border-left: 4px solid #f0b429;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+/* 이달의 홋카이도 뉴스 */
+.news {
+    margin-top: 16px;
+    padding: 12px 14px;
+    background: #f6f6f6;
+    border-radius: 8px;
+    font-size: 14px;
+}
+.news .news-label {
+    display: inline-block;
+    margin-bottom: 4px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: #333;
+    color: #fff;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.event-title { margin-top: 22px; }
+.situation { margin-top: 8px; }
+.question { margin-top: 16px; font-weight: bold; font-size: 17px; }
+
+/* 선택지 버튼 */
+.answer form { margin: 0; }
+.answer button {
+    display: block;
+    width: 100%;
+    margin-top: 10px;
+    padding: 14px 16px;
+    border: 2px solid var(--main);
+    border-radius: 12px;
+    background: #fff;
+    color: var(--text);
+    font-size: 15px;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.15s;
+}
+.answer button:hover { background: var(--sub); transform: translateX(4px); }
+.answer button::before { content: "▶ "; color: var(--main); }
+
+
+/* ===== 5. 폼 (캐릭터 생성) ===== */
+.form-grid { display: grid; gap: 14px; margin-top: 16px; }
+.form-grid label { display: block; font-weight: bold; font-size: 14px; margin-bottom: 4px; }
+.form-grid input,
+.form-grid select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cfd6df;
+    border-radius: 10px;
+    font-size: 15px;
+    background: #fff;
+}
+.form-grid input:focus,
+.form-grid select:focus { outline: 2px solid var(--main); border-color: transparent; }
+.form-actions { margin-top: 20px; text-align: center; }
+
+/* 타이틀 화면 */
+.title-screen { text-align: center; }
+.title-screen .subtitle { opacity: 0.8; margin-bottom: 20px; }
+
+
+/* ===== 6. 엔딩 ===== */
+.ending { text-align: center; }
+.ending .ending-date { opacity: 0.75; }
+.ending .ending-title { font-size: 30px; font-weight: bold; color: var(--main); margin: 10px 0; }
+.ending table { margin: 20px auto; border-collapse: collapse; min-width: 300px; }
+.ending td { padding: 8px 16px; border-bottom: 1px solid #e3e3e3; text-align: left; }
+.ending td:first-child { font-weight: bold; color: var(--main); }
+
+
+/* ===== 7. 계절 효과 (눈 / 벚꽃잎) =====
+   body::before 에 작은 점 무늬를 깔고 아래로 흘러내리게 한다.
+   효과를 끄고 싶으면 해당 계절 블록을 삭제하면 된다.
+*/
+body.season-winter::before,
+body.season-spring::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;       /* 클릭 방해하지 않도록 */
+    z-index: 0;
+}
+
+/* 겨울: 흰 눈 (타일 크기 240px → 애니메이션 이동량도 240px 로 맞춰야 끊김 없음) */
+body.season-winter::before {
+    background-image:
+        radial-gradient(4px 4px at 20px 30px, #fff 50%, transparent 51%),
+        radial-gradient(3px 3px at 80px 120px, #fff 50%, transparent 51%),
+        radial-gradient(5px 5px at 150px 60px, rgba(255,255,255,0.9) 50%, transparent 51%),
+        radial-gradient(3px 3px at 200px 180px, #fff 50%, transparent 51%);
+    background-size: 240px 240px;
+    animation: snow-fall 8s linear infinite;
+}
+
+/* 봄: 벚꽃잎 (타일 크기 280px) */
+body.season-spring::before {
+    background-image:
+        radial-gradient(6px 4px at 30px 40px, #f8b7cd 50%, transparent 51%),
+        radial-gradient(5px 3px at 140px 110px, #f5a3bf 50%, transparent 51%),
+        radial-gradient(6px 4px at 220px 200px, #fbc7d8 50%, transparent 51%);
+    background-size: 280px 280px;
+    opacity: 0.8;
+    animation: petal-fall 14s linear infinite;
+}
+
+@keyframes snow-fall {
+    from { background-position: 0 0; }
+    to   { background-position: 0 240px; }
+}
+@keyframes petal-fall {
+    from { background-position: 0 0; }
+    to   { background-position: 280px 280px; }   /* 대각선으로 흩날림 */
+}
+
+/* ===== 모바일 대응 ===== */
+@media (max-width: 600px) {
+    .container { margin: 0; border-radius: 0; }
+    .banner { height: 160px; }
+    .gauges { grid-template-columns: 1fr; }
+}
